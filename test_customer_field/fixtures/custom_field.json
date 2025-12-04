@@ -1,0 +1,12 @@
+[
+    {
+        "doctype": "Custom Field",
+        "name": "Customer-test_field",
+        "dt": "Customer",
+        "fieldname": "test_field",
+        "fieldtype": "Data",
+        "label": "Test Field",
+        "insert_after": "customer_name",
+        "module": "Test Customer Field"
+    }
+]

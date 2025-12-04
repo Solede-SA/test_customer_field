@@ -1,33 +1,32 @@
-### Test Customer Field
+## Test Customer Field
 
-Test per debug customer field e italian region
+Test app to reproduce the duplicate `first_name` and `last_name` fields bug in Customer when using ERPNext's Italian regional setup.
+
+### The Problem
+
+ERPNext's Italian regional setup creates custom fields `first_name` and `last_name` on the Customer DocType. These conflict with standard Customer fields (which are read-only and fetch from the primary contact).
+
+See: https://github.com/frappe/erpnext/issues/44498
+
+### How to Reproduce the Bug
+
+1. Install ERPNext (version 15 or develop)
+2. Create a new site with country = Italy
+3. Install this app
+4. Go to Customer and notice the duplicate fields
+
+### Fix
+
+PR https://github.com/frappe/erpnext/pull/50921 fixes this issue by renaming the Italian regional fields to `italy_customer_first_name` and `italy_customer_last_name`.
 
 ### Installation
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
-
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app test_customer_field
+bench get-app https://github.com/YOUR_USERNAME/test_customer_field --branch main
+bench --site your-site install-app test_customer_field
 ```
-
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
-
-```bash
-cd apps/test_customer_field
-pre-commit install
-```
-
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
 
 ### License
 
-agpl-3.0
+AGPL-3.0

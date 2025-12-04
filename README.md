@@ -23,7 +23,7 @@ PR https://github.com/frappe/erpnext/pull/50921 fixes this issue by renaming the
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app https://github.com/YOUR_USERNAME/test_customer_field --branch main
+bench get-app https://github.com/Solede-SA/test_customer_field --branch main
 bench --site your-site install-app test_customer_field
 ```
 
